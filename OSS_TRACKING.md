@@ -45,3 +45,6 @@ Tracking only; never merge this branch or base contribution PRs on it.
 ## 2026-12-04 — cycles 72–73: rotation
 - Duplicate PRs identified: #53652→#53653, #53103→#53104, #53140→#53141, #52995→#52996/#53051, #49776→#49777/#49791/#50037, #53548→#53549, #52604→#54468/#52605/#52701, #51879→#51883/#51896. PR states not all verified. Storage fix #54468 explicitly depends on SDK release. Avoid duplicate implementations; no source changes or upstream PR.
 - Secondary search rate limit interrupted cycle 72; subsequent interactive search recovered in cycle 73.
+
+## 2026-12-04 — cycle 84
+- Cycle 84: #54591 has open #54592 with rollover tests; also confirmed open #54210, #53793, #53125, #53176, #53108, #54152, #54402. Excluded duplicate work. No source changes.
