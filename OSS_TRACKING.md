@@ -34,3 +34,10 @@ Tracking only; never merge this branch or base contribution PRs on it.
 
 ## 2026-12-04 — cycle 22
 - Remaining zero-comment docs and unlabeled reports screened: #54261→#54262, #54095→#54096, #53733→#53734, #53731→#53732, #53669→#53789, #39233→#39234/#44461, #38476→#38682, #52582→#52584, #54591→#54592, #54580→#54581, #54449→#54453, #54370→#54415, #54209→#54210, #54401→#54402, #51916→#52527/#51999/#51920, #49688→#49689/#49730/#50874, #53634→#53664/#54173. Related PRs identified; not all states verified. Avoid duplicate work. #54579 hosted Edge Function body limits explicitly removed in 2024 as inaccurate; authoritative platform limits needed, do not infer from self-hosted runtime. No patch or contribution PR.
+
+## 2026-12-04 — cycle 45: independent candidate screening while Optics CI runs
+- #53783 table-editor saves dropping concurrent edits: linked PR #53784 verified open; exclude as duplicate.
+- #54180 self-hosted demo API keys expiration: PR #54181 verified closed unmerged, maintainer explicitly said none of the .env.example credentials should be used as-is. Do not resubmit key-extension approach. An alternative setup-documentation improvement would require review of current setup guidance and prior work before proposing.
+- #54451 type mapping and per-schema generation: no linked PR in issue timeline; issue combines several type-generator API design requests and references a separate SDK repository; defer until scope and ownership are established. No code changes.
+- #54597 migration overlap documentation: do not rely on unverified internal references supplied by issue text; independently verify public source before considering. No external access or issue/PR interaction.
+- Optics cache PR #3 corrected head 840e06c23df435c5a914f56acb31d5e3ee91bb09 CI 47307963043 snapshot 7 passed, 2 pending, 1 skipped. Work performed interactively, not notification automation.
