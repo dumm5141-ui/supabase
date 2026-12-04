@@ -41,3 +41,7 @@ Tracking only; never merge this branch or base contribution PRs on it.
 - #54451 type mapping and per-schema generation: no linked PR in issue timeline; issue combines several type-generator API design requests and references a separate SDK repository; defer until scope and ownership are established. No code changes.
 - #54597 migration overlap documentation: do not rely on unverified internal references supplied by issue text; independently verify public source before considering. No external access or issue/PR interaction.
 - Optics cache PR #3 corrected head 840e06c23df435c5a914f56acb31d5e3ee91bb09 CI 47307963043 snapshot 7 passed, 2 pending, 1 skipped. Work performed interactively, not notification automation.
+
+## 2026-12-04 — cycles 72–73: rotation
+- Duplicate PRs identified: #53652→#53653, #53103→#53104, #53140→#53141, #52995→#52996/#53051, #49776→#49777/#49791/#50037, #53548→#53549, #52604→#54468/#52605/#52701, #51879→#51883/#51896. PR states not all verified. Storage fix #54468 explicitly depends on SDK release. Avoid duplicate implementations; no source changes or upstream PR.
+- Secondary search rate limit interrupted cycle 72; subsequent interactive search recovered in cycle 73.
