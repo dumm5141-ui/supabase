@@ -1,0 +1,54 @@
+name: KB documentation validation (fork only)
+
+on:
+  pull_request:
+    branches: ['validation/54670-kb-mdx']
+
+# Cancel old builds on new commit for same workflow + branch/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: 980e14141a422fc0e1944bb2833caa62fcba2893
+          persist-credentials: false
+          sparse-checkout: |
+            apps/kb
+            packages
+            patches
+
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "980e14141a422fc0e1944bb2833caa62fcba2893"
+
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+        name: Install pnpm
+        with:
+          run_install: false
+
+      - name: Use Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting of the changed document
+        run: pnpm exec oxfmt --check apps/kb/AGENTS.md
+
+      - name: Run tests
+        run: pnpm run test
+        working-directory: ./apps/kb
