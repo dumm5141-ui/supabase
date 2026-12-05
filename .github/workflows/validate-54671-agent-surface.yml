@@ -47,7 +47,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting of the changed document
-        run: pnpm exec oxfmt --check .agents/skills/ask-the-docs/reference/llm-agent-surface.md
+        run: |
+          pnpm exec oxfmt .agents/skills/ask-the-docs/reference/llm-agent-surface.md
+          git diff -- .agents/skills/ask-the-docs/reference/llm-agent-surface.md
+          git diff --exit-code -- .agents/skills/ask-the-docs/reference/llm-agent-surface.md
 
       - name: Run tests
         run: pnpm --filter common exec vitest run markdown-negotiation.test.ts
