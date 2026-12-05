@@ -26,6 +26,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .agents/skills/ask-the-docs/reference
+            apps
+            blocks
+            i18n
             packages
             patches
 
@@ -54,3 +57,6 @@ jobs:
 
       - name: Run tests
         run: pnpm --filter common exec vitest run markdown-negotiation.test.ts
+
+      - name: Run repository formatting check
+        run: pnpm run format:check
