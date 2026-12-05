@@ -54,3 +54,6 @@ Tracking only; never merge this branch or base contribution PRs on it.
 
 ## 2026-12-05 — interactive duplicate and merged-fix verification
 - #54647 has open #54648/#54649; #53341 has open #53347/#53678/#53394; #54009 has open #54016; #53813 has open #53818; #52682 has open #52684. Exclude duplicate contributions. #52722: #52776 closed as duplicate of #52725; #52725 closed after #53229, independently confirmed merged. Current apps/studio/lib/api/self-hosted/functions/fileSystemStore.ts copied locally and git hash-object exactly matched 71f93b51e99b22d8a748c1e48a131303ddaaf78b. Executed actual source transpiled using TypeScript transpileModule and Node v22.16.0 with real temporary filesystem fixtures: 12/12 passed (missing/unset folder, ENOTDIR propagation, valid function listing/metadata, recursive files, main exclusion, out-of-root path, missing slug ENOENT). Type-only import elided; no full Studio Vitest or typecheck, no hosted runtime. No source changes or new PR. GitHub direct clone DNS failure remains.
+
+## 2026-12-05 — additional interactive duplicate screening
+- Search results confirmed open competing PRs for #54641→#54642, #54614→#54615, #54585→#54529, #54582→#54587, #54547→#54548, #54504→#54505, #54455→#54456. Exclude duplicate work; no code or test run in this repository this cycle.
